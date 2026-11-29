@@ -16,9 +16,8 @@ import java.util.ArrayList;
 public class Main {
     private final static String[] locations = {"Hillenbrand", "Earhart", "Wiley", "Windsor", "Ford"};
     public static void main(String[] args) {
-        try {
-            //I'm using scanner so that you do not need an updated JDK to run the program
-            Scanner scanner = new Scanner(System.in);
+        //I'm using scanner so that you do not need an updated JDK to run the program
+        try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("Date: (format: YYYY-MM-DD) (Leave blank for today)");
             String dateInput = scanner.nextLine();
             System.out.println("Time: (format: HH:MM (Use Military Time)) (Leave blank for now)");
@@ -69,7 +68,7 @@ public class Main {
     //Prints out the menu items from a menu. Separates the items into their stations using indentations
     public static void printMenuItems(JsonObject menu, LocalTime time, String keyword) {
         //Instead of directly printing, I add print contents to a list to print at the end
-        ArrayList<String> prints = new ArrayList<String>();
+        ArrayList<String> prints = new ArrayList<>();
         prints.add(menu.get("Location").getAsString());
         JsonArray meals = menu.getAsJsonArray("Meals");
         boolean isOpen = false;
@@ -110,7 +109,7 @@ public class Main {
         for (int i = 0; i < prints.size(); i++) {
             System.out.println(prints.get(i));
         }
-        if (prints.size() == 0) {
+        if (prints.isEmpty()) {
             System.out.println(menu.get("Location").getAsString() + ": No items available that meet your search");
         }
     }

@@ -38,3 +38,6 @@ java -cp "lib/gson-2.15.0.jar:src" Main
 - [ ] Track Favorites
 - [x] Searchable by items name
 - [ ] Sorted into categories
+
+## DEMO
+https://youtu.be/mkTuBy3HTU8
